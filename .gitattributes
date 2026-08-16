@@ -1,0 +1,7 @@
+# Byte-exact checkout on every platform.
+#
+# Verification here is "hash the file you cloned, compare to the file the server
+# served". Any line-ending translation changes the bytes, so a Windows clone
+# would produce a different digest and look exactly like a tampered file. Git's
+# autocrlf is off for everything in this repo for that reason. Do not remove.
+* -text
