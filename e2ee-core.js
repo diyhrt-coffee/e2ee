@@ -25,32 +25,39 @@ export const E2EE_VERSION = 1;
 export const KDF_OPS = 2;
 export const KDF_MEM = 67108864;
 
-const SODIUM_URL = "/e2ee/libsodium-wrappers.js";
+// Order matters. libsodium-sumo.js defines globalThis.libsodium (the wasm
+// core); libsodium-wrappers.js reads that and builds globalThis.sodium. Load
+// the wrapper alone and it wraps undefined.
+const SODIUM_CORE_URL = "/e2ee/libsodium-sumo.js";
+const SODIUM_WRAP_URL = "/e2ee/libsodium-wrappers.js";
 
 let sodiumReady = null;
 
-// UMD build, assigns to globalThis, so it goes in as a classic script.
-export function initCrypto() {
-  if (sodiumReady) return sodiumReady;
-  sodiumReady = new Promise((resolve, reject) => {
-    if (typeof window === "undefined") {
-      reject(new Error("browser only"));
-      return;
-    }
-    const use = async () => {
-      const s = globalThis.sodium;
-      if (!s) return reject(new Error("libsodium failed to load"));
-      await s.ready;
-      resolve(s);
-    };
-    if (globalThis.sodium) return void use();
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
     const el = document.createElement("script");
-    el.src = SODIUM_URL;
-    el.async = true;
-    el.onload = () => void use();
-    el.onerror = () => reject(new Error("could not load libsodium"));
+    el.src = src;
+    el.async = false; // keep execution order
+    el.onload = () => resolve();
+    el.onerror = () => reject(new Error("could not load " + src));
     document.head.appendChild(el);
   });
+}
+
+// UMD builds, so they attach to globalThis rather than exporting.
+export function initCrypto() {
+  if (sodiumReady) return sodiumReady;
+  sodiumReady = (async () => {
+    if (typeof window === "undefined") throw new Error("browser only");
+    if (!globalThis.sodium) {
+      if (!globalThis.libsodium) await loadScript(SODIUM_CORE_URL);
+      await loadScript(SODIUM_WRAP_URL);
+    }
+    const s = globalThis.sodium;
+    if (!s) throw new Error("libsodium failed to load");
+    await s.ready;
+    return s;
+  })();
   return sodiumReady;
 }
 

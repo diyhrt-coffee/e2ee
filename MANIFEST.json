@@ -7,14 +7,14 @@
   "sourceCommit": "32c99dab0b7cf6396bfd7fe66a3e0a738b1ed8cd",
   "files": {
     "README.md": {
-      "bytes": 2906,
-      "integrity": "sha384-Qy+b6cHfutVemN9jjTMs/sf8Bl8zvq88BTMgZrHEcyFBM+bxq6XM0xuLYoxlfQG5",
-      "sha384": "432f9be9c1dfbad55e98df638d332cfec7fc065f33beaf3c05332066b1c473214133e6f1aba5ccd31b8b628c657d01b9"
+      "bytes": 3011,
+      "integrity": "sha384-bnzhN+mkYj5wDFkZCup1WGEuADy8lMo/+UjT5lFpgaSGhjQzIYaJpqxeuKs3+f07",
+      "sha384": "6e7ce137e9a4623e700c59190aea7558612e003cbc94ca3ff948d3e6516981a486863433218689a6ac5eb8ab37f9fd3b"
     },
     "e2ee-core.js": {
-      "bytes": 5220,
-      "integrity": "sha384-3hcYzrXLgSlvqqGcTqqM/J4sLPKDrJdoo+6QVkahIYnb518kexmAsiK3RDpUm2Yr",
-      "sha384": "de1718ceb5cb81296faaa19c4eaa8cfc9e2c2cf283ac9768a3ee905646a12189dbe75f247b1980b222b7443a549b662b"
+      "bytes": 5558,
+      "integrity": "sha384-fmIPNH4BxjF8BNNbpwEC6hdVaPtfW9EZAnUHwkIzr4gtwVigQGnHOuUE7n/vI7ll",
+      "sha384": "7e620f347e01c6317c04d35ba70102ea175568fb5f5bd119027507c24233af882dc158a04069c73ae504ee7fef23b965"
     },
     "libsodium-sumo.js": {
       "bytes": 1197602,

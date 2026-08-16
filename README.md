@@ -36,9 +36,10 @@ git log --show-signature
 
 Every commit should come back `Good signature` from that key.
 
-GitHub will show these as unverified. That's expected: the badge needs the key
-attached to a GitHub account and this one isn't, on purpose. Use
-`git log --show-signature`.
+GitHub marks these verified as well. That's a faster glance but a weaker claim:
+it means GitHub thinks a key matches an account on GitHub. The command above
+checks against the key published on the canary page instead, which doesn't
+depend on GitHub being honest or unbreached.
 
 ## Files
 
